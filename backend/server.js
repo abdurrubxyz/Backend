@@ -2,7 +2,6 @@ import express from "express";
 import connectDB from "./config/db.js"
 import router from "./routes/authRoutes.js"
 
-
 connectDB();
 
 const app = express();
@@ -24,5 +23,5 @@ app.use("/api/auth", router)
 
 
 app.listen(PORT, () => {
-  console.log(`Server is running... on ${PORT}`);
+  console.log(`Server is running on ${PORT}`);
 });
