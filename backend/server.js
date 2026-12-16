@@ -1,12 +1,15 @@
 import express from "express";
 import connectDB from "./config/db.js"
 import router from "./routes/authRoutes.js"
+import dotenv from 'dotenv';
+
+dotenv.config()
 
 connectDB();
 
 const app = express();
 
-const PORT = 4000;
+const PORT = process.env.PORT;
 
 // Middleware
 app.use(express.json());
