@@ -1,6 +1,7 @@
 import express from "express";
 import connectDB from "./config/db.js"
 import router from "./routes/authRoutes.js"
+import productRoutes from "./routes/productRoutes.js"
 import dotenv from 'dotenv';
 
 dotenv.config()
@@ -11,7 +12,8 @@ const app = express();
 
 const PORT = process.env.PORT;
 
-// Middleware
+// Build In  Middleware 
+// Parses JSON into a JavaScript objec
 app.use(express.json());
 
 // GET
@@ -23,6 +25,7 @@ app.get("/health", (req, res) => {
 
 // POST
 app.use("/api/auth", router) 
+app.use("/api/products", productRoutes) 
 
 
 app.listen(PORT, () => {

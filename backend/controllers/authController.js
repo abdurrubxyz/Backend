@@ -1,4 +1,12 @@
 import User from "../model/User.js";
+import jwt from "jsonwebtoken";
+
+// JWT
+const generateToken = (id) => {
+  return jwt.sign({id}, process.env.JWT_SECRET, {
+    expiresIn:"30d"
+  })
+}
 
 // @description : User Register
 // @route Post : /api/auth/register
@@ -23,6 +31,7 @@ export const registerUser = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        token:generateToken(user._id)
       });
     } else {
       return res.status(404).json({ message: "User is already exist" });
