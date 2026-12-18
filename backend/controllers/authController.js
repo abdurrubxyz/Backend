@@ -3,10 +3,10 @@ import jwt from "jsonwebtoken";
 
 // JWT
 const generateToken = (id) => {
-  return jwt.sign({id}, process.env.JWT_SECRET, {
-    expiresIn:"30d"
-  })
-}
+  return jwt.sign({ id }, process.env.JWT_SECRET, {
+    expiresIn: "30d",
+  });
+};
 
 // @description : User Register
 // @route Post : /api/auth/register
@@ -31,7 +31,7 @@ export const registerUser = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
-        token:generateToken(user._id)
+        token: generateToken(user._id),
       });
     } else {
       return res.status(404).json({ message: "User is already exist" });
@@ -53,6 +53,7 @@ export const userLogin = async (req, res) => {
         name: user.name,
         email: user.email,
         isAdmin: user.isAdmin,
+        token: generateToken(user._id),
       });
     } else {
       return res.status(404).json({ message: "invalid email or password" });
@@ -66,11 +67,12 @@ export const userLogin = async (req, res) => {
 // @route Post : /api/auth/profile
 export const getUserProfile = async (req, res) => {
   try {
-    const user = await User.findById("6b1fcef23ae07a33e70c1b7b").select("-password");
+    const user = await User.findById("6b1fcef23ae07a33e70c1b7b").select(
+      "-password",
+    );
     console.log(user);
     res.json(user);
-  }
-  catch(error) {
-    console.log(error)
+  } catch (error) {
+    console.log(error);
   }
 };
